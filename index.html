@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <title>404 Spider - Analise os links de seu site</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <link rel="icon" href="/images/icon.png" sizes="any">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <meta name="description" content="Automatize seu SEO - Rastreie e corrija links quebrados de forma rápida e melhore o posicionamento do seu site no Google.">
+		<meta name="robots" content="follow">
+		<meta name="copyright" content="CodeDev">
+		<meta name="autor" content="CodeDev">
+		<meta name="keyworkds" content="links, links quebrados, 404, 403, site"> 
+		<meta property="og:locale" content="pt_BR"/>
+		<meta property="og:type" content="website"/>
+		<meta property="og:image" content="/images/icon.png"/>
+		<meta property="og:image:height" content="500" />
+		<meta property="og:image:width" content="500" />
+		<meta property="og:title" content="404 Spider - Automatize seu SEO"/>
+		<meta property="og:description" content="Automatize seu SEO - Rastreie e corrija links quebrados de forma rápida e melhore o posicionamento do seu site no Google."/>
+        <style>
+            #main{
+                width: 95%;
+                margin: auto;
+            }
+
+            h1{
+                font-size: 50px;
+            }
+
+            #url_form{
+                width: 50%;
+            }
+
+            th, td{
+                font-size: 17px;
+            }
+
+            button{
+                width: 100px;
+            }
+
+            ul li{
+                list-style-type: circle;
+            }
+
+            .floating_button{
+                position: fixed;
+                z-index: 999;
+                height: 50px;
+                width: 50px;
+                padding-top: 0px;
+                font-weight: bold;
+                box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.8);
+            }
+            
+            #help_button{
+                right: 15px;
+                bottom: 10px;
+                font-size: 33px;
+            }
+
+            @media screen and (min-width: 768px) and (max-width: 992px){
+                h1{
+                    font-size: 35px;
+                }
+
+                #url_form{
+                    width: 50%;
+                }
+
+                th, td{
+                    font-size: 15px;
+                }
+            }
+
+            @media screen and (min-width: 576px) and (max-width: 768px){
+                #main{
+                    width: 100%;
+                }
+                
+                h1{
+                    font-size: 35px;
+                }
+
+                #url_form{
+                    width: 70%;
+                }
+
+                th, td{
+                    font-size: 13px;
+                }
+            }
+
+            @media screen and (max-width: 576px){
+                #main{
+                    width: 95%;
+                }
+                
+                h1{
+                    font-size: 30px;
+                }
+
+                #url_form{
+                    width: 100%;
+                }
+
+                th, td{
+                    font-size: 10px;
+                }
+
+                label{
+                    font-size: 12px !important;
+                }
+
+                input{
+                    font-size: 12px !important;
+                }
+                
+                #web_crawling_button{
+                    font-size: 12px !important;
+                }
+            }
+        </style>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-0HDTZBYBB3"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        
+          gtag('config', 'G-0HDTZBYBB3');
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+        <script src="/js/send.js"></script>
+    </head>
+    <body>
+        <div id="main" class="mt-5">
+            <h1 class="text-center text-dark mb-3 mb-sm-4">404 Spider</h1>
+            <form id="url_form" class="mb-3 mx-auto" style="display: flex;" method="post">
+                <div class="input-group">
+                    <label class="input-group-text">Seu site</label>
+                    <input class="form-control" name="site" type="text">
+                </div>
+                <button id="web_crawling_button" type="submit" class="rounded text-white ms-2 bg-purple-600 hover:bg-purple-700">Rastrear</button>
+            </form>
+            <div>
+                <table class="table table-striped table-hover table-responsive">
+                    <thead>
+                        <tr>
+                            <th>URL</th>
+                            <th class="text-center">Resposta HTTP</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Fonte</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <button id="help_button" class="floating_button rounded-circle bg-purple-600 text-white hover:bg-purple-700" data-bs-toggle="modal" data-bs-target="#help_message">?</button>
+        <div id="help_message" class="modal">
+            <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                <h3 class="modal-title"><span class="text-purple-600">Sobre o 404 Spider</span></h3>
+                <button class="btn btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h4>O que é o 404 Spider?</h4>
+                    <p>O 404 Spider é uma ferramenta do tipo web crawler que rastreia todos os links presentes dentro de um site passado pelo usuário em busca de links quebrados.</p>
+                    <p>Após completar a análise, todos os links problemáticos são exibidos ao usuário para que este possa realizar as devidas correções em seu site.</p>
+                    <h4>Como o 404 Spider ajuda donos de websites?</h4>
+                    <p>Se você tem um site e quer que ele apareça nos primeiros resultados dos motores de busca (como o Google e o Bing), deve cuidar para que as páginas do seu site sejam de qualidade. Dentre os atributos de uma página de qualidade, estão:</p>
+                    <ul>
+                        <li>Apresentar conteúdo rico e original sobre o assunto abordado.</li>
+                        <li>Ser bem estruturada, com separação clara de cada seção (cabeçalho, conteúdo principal e rodapé).</li>
+                        <li>Apresentar um texto legível e sem erros de linguagem aos visitantes.</li>
+                        <li>Oferecer aos visitantes links acessíveis (é aqui onde o 404 Spider trabalha).</li>
+                    </ul>
+                    <p>Uma página considerada de má qualidade é severamente punida pelos bots dos motores de busca, sendo exibida nos últimos resultados, o que diminui muito sua visibilidade (o que pode impactar negativamente nas vendas, caso a página pertença a uma empresa).</p>
+                    <p>Se você tem um site e ele não está sendo exibido nos primeiros resultados do Google, talvez seja interessante avaliar se não há a presença de links quebrados nas páginas de seu website.</p>
+                    <h4>O que são links quebrados?</h4>
+                    <p>Os links quebrados são links que redirecionam os visitantes de um site a endereços que, ao em vez de retornarem a informação almejada, retornam códigos de erro como:</p>
+                    <ul>
+                        <li>404: página não encontrada.</li>
+                        <li>403: acesso proibido.</li>
+                        <li>400: solicitação inválida.</li>
+                        <li>500: erro interno do servidor.</li>
+                    </ul>
+                    <h4>Exemplo (Erro 404 - Página Não Encontrada)</h4>
+                    <p>Vamos supor que você precisa de um software com determinada funcionalidade. Ao pesquisar na web, você encontra um site e acha que encontrou o que queria. Ao clicar no link para download do software, em vez de começar o download, você é direcionado para uma página 404. Você não se sentiria frustrado?</p>
+                    <h4>Para quem é voltado o 404 Spider?</h4>
+                    <p>O 404 Spider é uma ferramenta simples voltada para quem tem um site na web e quer identificar e eliminar links quebrados, contribuindo para um melhor SEO.</p>
+                    <h4>Atencão!!!</h4>
+                    <p>O 404 Spider respeita configurações de arquivos robots.txt e de metatags robots, rastreando e acessando apenas páginas permitidas pelo dono do site.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="py-2 rounded text-white bg-purple-600 hover:bg-purple-700" data-bs-dismiss="modal">Ok</button>
+                </div>
+            </div>
+            </div>
+        </div>
+    </body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</html>
